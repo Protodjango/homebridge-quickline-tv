@@ -1,0 +1,70 @@
+{
+  "pluginAlias": "QuicklineTV",
+  "pluginType": "platform",
+  "singular": true,
+  "headerDisplay": "Steuert die Quickline TV-Box (Android TV) über Apple Home. Nach dem ersten Start im Log nachsehen, wie die Box gekoppelt wird.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "name": { "title": "Plattform-Name", "type": "string", "default": "Quickline TV" },
+      "devices": {
+        "title": "TV-Boxen",
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": { "title": "Name in Apple Home", "type": "string", "default": "Quickline TV", "required": true },
+            "host": { "title": "IP-Adresse der Box", "type": "string", "format": "ipv4", "required": true, "description": "Am besten im Router eine feste IP vergeben." },
+            "infoButton": {
+              "title": "Taste für den Info-Knopf (i) der iPhone-Fernbedienung",
+              "type": "string",
+              "default": "INFO",
+              "oneOf": [
+                { "title": "Info", "enum": ["INFO"] },
+                { "title": "TV-Guide", "enum": ["GUIDE"] },
+                { "title": "Menü", "enum": ["MENU"] }
+              ]
+            },
+            "confirmChannelWithOk": { "title": "Nach Sendernummer OK drücken", "type": "boolean", "default": false },
+            "inputs": {
+              "title": "Eingänge / Apps",
+              "description": "Leer lassen für Standard (Live TV, Netflix, YouTube).",
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": { "title": "Name", "type": "string", "required": true },
+                  "type": {
+                    "title": "Art",
+                    "type": "string",
+                    "default": "app",
+                    "oneOf": [
+                      { "title": "App starten", "enum": ["app"] },
+                      { "title": "Taste drücken", "enum": ["key"] }
+                    ]
+                  },
+                  "package": { "title": "App-Paketname (z.B. com.netflix.ninja)", "type": "string" },
+                  "appLink": { "title": "Eigener App-Link (optional, ersetzt den Paketnamen)", "type": "string" },
+                  "key": { "title": "Taste (z.B. TV, HOME, GUIDE oder Keycode-Nummer)", "type": "string" },
+                  "livePackage": { "title": "Paketname, an dem dieser Eingang erkannt wird (optional)", "type": "string" }
+                }
+              }
+            },
+            "channels": {
+              "title": "Lieblingssender",
+              "description": "Erscheinen als Eingänge; die Box springt per Sendernummer dorthin.",
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": { "title": "Sender", "type": "string", "required": true },
+                  "number": { "title": "Sendernummer", "type": "integer", "required": true }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

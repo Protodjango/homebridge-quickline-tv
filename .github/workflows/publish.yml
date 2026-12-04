@@ -1,0 +1,25 @@
+name: Auf npm veröffentlichen
+
+# Läuft, sobald auf GitHub ein Release veröffentlicht wird.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - run: npm install --ignore-scripts
+      - run: for f in index.js lib/*.js bin/pair.js; do node --check "$f"; done
+      - run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

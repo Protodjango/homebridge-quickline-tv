@@ -1,0 +1,43 @@
+{
+  "name": "homebridge-quickline-tv",
+  "displayName": "Quickline TV",
+  "version": "1.0.0",
+  "description": "Homebridge-Plugin für die Quickline TV-Box (Android TV): Ein/Aus, Sender, Apps, Lautstärke und Fernbedienung in Apple Home.",
+  "main": "index.js",
+  "bin": {
+    "quickline-tv-pair": "bin/pair.js"
+  },
+  "keywords": [
+    "homebridge-plugin",
+    "homekit",
+    "quickline",
+    "android-tv",
+    "set-top-box"
+  ],
+  "engines": {
+    "node": ">=18.15.0",
+    "homebridge": ">=1.6.0 || ^2.0.0-beta.0"
+  },
+  "dependencies": {
+    "androidtv-remote": "^1.0.7"
+  },
+  "license": "MIT",
+  "author": "DEIN-GITHUB-NAME",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DEIN-GITHUB-NAME/homebridge-quickline-tv.git"
+  },
+  "bugs": {
+    "url": "https://github.com/DEIN-GITHUB-NAME/homebridge-quickline-tv/issues"
+  },
+  "homepage": "https://github.com/DEIN-GITHUB-NAME/homebridge-quickline-tv#readme",
+  "files": [
+    "index.js",
+    "lib/",
+    "bin/",
+    "config.schema.json",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ]
+}
