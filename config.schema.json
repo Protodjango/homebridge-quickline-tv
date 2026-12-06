@@ -91,6 +91,12 @@
                     ]
                   },
                   {
+                    "title": "Play Suisse",
+                    "enum": [
+                      "playsuisse"
+                    ]
+                  },
+                  {
                     "title": "Play SRF",
                     "enum": [
                       "playsrf"

@@ -54,6 +54,7 @@ Darum bringt das Plugin einen Katalog mit erprobten Links mit. In den Einstellun
 | Netflix | `https://www.netflix.com/title` | ✅ getestet |
 | YouTube | `https://www.youtube.com` | ✅ getestet |
 | Prime Video | `https://app.primevideo.com` | ✅ getestet |
+| Play Suisse | `https://www.playsuisse.ch/de/show` | ✅ getestet |
 | Play SRF | `playsrf://home` | ✅ getestet |
 | Sky | `sky-ch-tv://entry-point` | ✅ getestet |
 | ZDFtivi | `zdftivi://` | ✅ getestet |
@@ -63,7 +64,7 @@ Darum bringt das Plugin einen Katalog mit erprobten Links mit. In den Einstellun
 | Spotify | `spotify://` | ❔ ungetestet |
 | Plex | `plex://` | ❔ ungetestet |
 
-Bisher **ohne funktionierenden Link**: blue TV, Play Suisse, YouTube Music. Hinweise sind willkommen.
+Bisher **ohne funktionierenden Link**: blue TV, YouTube Music. Hinweise sind willkommen.
 
 ## Neue App hinzufügen
 
@@ -84,9 +85,10 @@ So findest du den Link:
    in den Entwickleroptionen USB-Debugging einschalten, dann am PC:
    ```bash
    adb connect <IP-der-Box>:5555
-   adb shell dumpsys package <Paketname> | grep -E "Scheme:|Authority:"
+   adb shell dumpsys package <Paketname> | grep -E "Scheme:|Authority:|Path:"
    ```
-   Die Ausgabe zeigt die Link-Bestandteile, auf die die App reagiert. Zum Testen:
+   Die Ausgabe zeigt die Link-Bestandteile, auf die die App reagiert. Stehen dort `Path:`-Zeilen, braucht der Link
+   diesen Pfad, bei Play Suisse etwa `https://www.playsuisse.ch/de/show`. Zum Testen:
    ```bash
    node /homebridge/node_modules/homebridge-quickline-tv/bin/send.js <IP-der-Box> /var/lib/homebridge/quickline-tv link "plex://" wait 8
    ```

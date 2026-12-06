@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.2
+- Play Suisse im App-Katalog (`https://www.playsuisse.ch/de/show`).
+- README: ADB-Anleitung zeigt auch die Pfade, die manche Apps verlangen.
+
 ## 1.3.1
 - KiKA im App-Katalog (`ardkika://kika.de/`, mit dem Link-Finder gefunden).
 - Link-Finder probiert zusätzlich Links mit Adresse und Schrägstrich (z.B. `name://name.ch/`).
