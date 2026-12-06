@@ -1,6 +1,7 @@
 name: Auf npm veröffentlichen
 
 # Läuft, sobald auf GitHub ein Release veröffentlicht wird.
+# Anmeldung bei npm über „Trusted Publishing“ (OIDC) – kein Token nötig.
 on:
   release:
     types: [published]
@@ -16,10 +17,14 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
-          registry-url: https://registry.npmjs.org
+          node-version: 24
+      # Trusted Publishing braucht npm 11.5.1 oder neuer
+      - run: npm install -g npm@latest
       - run: npm install --ignore-scripts
-      - run: for f in index.js lib/*.js bin/pair.js; do node --check "$f"; done
-      - run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - run: for f in index.js lib/*.js bin/*.js; do node --check "$f"; done
+      - name: Version prüfen
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          PKG="$(node -p "require('./package.json').version")"
+          if [ "$TAG" != "$PKG" ]; then echo "Release-Tag v$TAG passt nicht zur Version $PKG in package.json"; exit 1; fi
+      - run: npm publish --access public
