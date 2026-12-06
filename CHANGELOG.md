@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.4
+- Erste Version über die automatische Veröffentlichung (npm Trusted Publishing).
+- README: Installation über die Homebridge-Plugin-Suche.
+- Anleitung und Werkzeuge verwenden Platzhalter statt Beispiel-IPs.
+
 ## 1.3.3
 - Neue Option „Alle getesteten Apps“ (`"apps": ["all"]`).
 

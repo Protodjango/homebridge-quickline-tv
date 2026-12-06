@@ -20,11 +20,15 @@ Auf der Box muss dafür nichts freigeschaltet werden.
 
 ## Installation
 
-Das Plugin ist noch nicht in der Homebridge-Suche veröffentlicht. Bis dahin installierst du es direkt von GitHub,
-im Homebridge-Terminal (bei Docker; sonst `sudo npm install -g` mit derselben Adresse):
+In der Homebridge-Oberfläche unter **Plugins** nach **„Quickline“** suchen und **homebridge-quickline-tv** installieren.
+
+Oder im Terminal:
 
 ```bash
-cd /homebridge && npm install --save https://github.com/Protodjango/homebridge-quickline-tv/archive/refs/heads/main.tar.gz
+# Homebridge-Docker / Raspberry-Pi-Image (Homebridge-Terminal)
+hb-service add homebridge-quickline-tv
+# sonst
+sudo npm install -g homebridge-quickline-tv
 ```
 
 ## Einrichten
