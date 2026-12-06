@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.3
+- Test-Werkzeug: Suchlauf `scan` findet den Tastencode, der Quickline öffnet.
+- Tastennamen DIGIT_1 bis DIGIT_9.
+
 ## 1.1.2
 - Eingang „Live TV“ heisst jetzt „Quickline“.
 - Neues Test-Werkzeug `bin/send.js`, um Tasten und App-Links direkt an die Box zu schicken.

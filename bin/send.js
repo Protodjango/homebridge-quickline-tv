@@ -7,6 +7,7 @@
  *   node bin/send.js <IP> <Speicherordner> HOME
  *   node bin/send.js <IP> <Speicherordner> 111 BACK
  *   node bin/send.js <IP> <Speicherordner> link https://www.youtube.com
+ *   node bin/send.js <IP> <Speicherordner> scan [von] [bis]   – sucht die Taste, die Quickline öffnet
  */
 
 const { RemoteClient } = require('../lib/remote');
@@ -29,12 +30,62 @@ const log = { debug: () => {}, info: console.log, warn: console.log, error: cons
 const client = new RemoteClient(host, 6466, cert, log);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
-client.on('app', (app) => console.log(`  → aktuelle App: ${app}`));
+let currentApp = '';
+client.on('app', (app) => { currentApp = app; if (!scanning) console.log(`  → aktuelle App: ${app}`); });
+let scanning = false;
+
+const YOUTUBE = 'com.google.android.youtube.tv';
+const QUICKLINE = 'ch.quickline.tv.uhd';
+// Nicht getestet: Ein/Aus, Schlafmodus, Lautstärke, Anrufe, Kamera, Sprachassistent, TV-Eingänge, Helligkeit
+const SKIP = new Set([5, 6, 24, 25, 26, 27, 84, 91, 164, 177, 178, 219, 220, 221, 223, 224, 225, 231, 276]);
+for (let k = 230; k <= 258; k += 1) SKIP.add(k);
+
+async function scan(from, to) {
+  scanning = true;
+  console.log(`Suchlauf über die Tastencodes ${from}–${to}. Das dauert einige Minuten …`);
+  for (let code = from; code <= to; code += 1) {
+    if (SKIP.has(code)) continue;
+    if (currentApp !== YOUTUBE) {
+      client.sendAppLink('https://www.youtube.com');
+      await wait(3500);
+    }
+    if (code % 20 === 0) console.log(`  … bei Code ${code}`);
+    lastCode = code;
+    const before = currentApp;
+    try {
+      client.sendKey(code);
+    } catch (_) {
+      continue; // Code kennt das Protokoll nicht
+    }
+    await wait(1500);
+    if (currentApp !== before) {
+      console.log(`  Code ${code}: App gewechselt zu ${currentApp}`);
+      if (currentApp === QUICKLINE) {
+        console.log(`\n*** GEFUNDEN: Tastencode ${code} öffnet Quickline ***`);
+        client.close();
+        process.exit(0);
+      }
+    }
+  }
+  console.log('Suchlauf beendet, kein Code hat Quickline geöffnet.');
+  client.close();
+  process.exit(0);
+}
 client.on('power', (on) => console.log(`  → Box ist ${on ? 'an' : 'aus'}`));
-client.on('close', () => { console.log('Verbindung geschlossen.'); process.exit(0); });
+let lastCode = 0;
+client.on('close', () => {
+  console.log('Verbindung geschlossen.');
+  if (scanning) console.log(`Weitermachen mit:  ... scan ${lastCode + 1}`);
+  process.exit(0);
+});
 
 client.on('ready', async () => {
   await wait(800);
+  if (args[0] === 'scan') {
+    clearTimeout(noAnswer);
+    await scan(Number(args[1]) || 1, Number(args[2]) || 304);
+    return;
+  }
   for (let i = 0; i < args.length; i += 1) {
     if (args[i] === 'link') {
       const url = args[i + 1];
@@ -58,4 +109,4 @@ client.on('ready', async () => {
 
 console.log(`Verbinde mit ${host} …`);
 client.connect();
-setTimeout(() => { console.log('Keine Antwort von der Box.'); process.exit(1); }, 20000);
+const noAnswer = setTimeout(() => { console.log('Keine Antwort von der Box.'); process.exit(1); }, 20000);
