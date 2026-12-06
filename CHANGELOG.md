@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.1.4
+- Tasten mit Codes ausserhalb der offiziellen Android-Liste können gesendet werden (Betreiber-Tasten).
+
 ## 1.1.3
 - Test-Werkzeug: Suchlauf `scan` findet den Tastencode, der Quickline öffnet.
 - Tastennamen DIGIT_1 bis DIGIT_9.
