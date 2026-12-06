@@ -20,9 +20,8 @@ Auf der Box muss dafür nichts freigeschaltet werden.
 
 ## Installation
 
-In der Homebridge-Oberfläche unter **Plugins** nach „Quickline“ suchen und installieren.
-
-Vorabversion direkt von GitHub (im Homebridge-Terminal):
+Das Plugin ist noch nicht in der Homebridge-Suche veröffentlicht. Bis dahin installierst du es direkt von GitHub,
+im Homebridge-Terminal (bei Docker; sonst `sudo npm install -g` mit derselben Adresse):
 
 ```bash
 cd /homebridge && npm install --save https://github.com/Protodjango/homebridge-quickline-tv/archive/refs/heads/main.tar.gz
