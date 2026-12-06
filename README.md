@@ -13,7 +13,7 @@ Auf der Box muss dafür **nichts** freigeschaltet werden, kein Entwicklermodus.
 
 ## Voraussetzungen
 
-- Quickline TV-Box mit Android TV (Box zeigt beim Start „Android TV“)
+- Quickline TV-Box mit Android TV (gekoppelt und getestet mit der Sagemcom M387_QL)
 - Homebridge ≥ 1.6, Node.js ≥ 18.15
 - Box und Homebridge im selben Netzwerk, Ports 6466/6467 erreichbar
 - Feste IP-Adresse für die Box (im Router reservieren)
@@ -61,7 +61,7 @@ Weitere Apps als Eingänge:
 
 ```json
 "inputs": [
-  { "name": "Live TV", "type": "key", "key": "TV" },
+  { "name": "Live TV", "type": "app", "package": "ch.quickline.tv.uhd" },
   { "name": "Netflix", "type": "app", "package": "com.netflix.ninja" },
   { "name": "Disney+", "type": "app", "package": "com.disney.disneyplus" },
   { "name": "Spotify", "type": "app", "package": "com.spotify.tv.android" }
@@ -69,8 +69,7 @@ Weitere Apps als Eingänge:
 ```
 
 Den Paketnamen einer App findest du so: App auf der Box öffnen, dann im Homebridge-Log nach
-`Aktuelle App: …` schauen. Das gleiche Log zeigt auch den Paketnamen der Quickline-TV-App;
-trag ihn beim Eingang „Live TV“ als `"livePackage"` ein, dann zeigt Apple Home Live TV korrekt als aktiven Eingang.
+`Aktuelle App: …` schauen. Die Quickline-TV-App selbst heisst `ch.quickline.tv.uhd`.
 
 ## Koppeln (einmalig)
 
@@ -92,8 +91,6 @@ TV-Accessories werden separat hinzugefügt: Home-App → **+** → *Gerät hinzu
   Statusupdate der Box wieder richtig.
 - **Lautstärke** steuert, was die Box steuert: Ist die Quickline-Fernbedienung auf deinen Fernseher eingerichtet
   (HDMI-CEC), regelt sie dessen Lautstärke.
-- Falls `Live TV` mit der Taste `TV` bei dir nicht greift, versuche `"key": "HOME"` oder trage den Paketnamen der
-  Quickline-App als `"type": "app"` ein.
 - Funktioniert nur mit Boxen, auf denen Android TV läuft.
 
 Unterstützte Tastennamen: `HOME, BACK, MENU, INFO, GUIDE, TV, CHANNEL_UP, CHANNEL_DOWN, DPAD_CENTER, MEDIA_PLAY_PAUSE`
