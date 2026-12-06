@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.3.3
+- Neue Option „Alle getesteten Apps“ (`"apps": ["all"]`).
+
 ## 1.3.2
 - Play Suisse im App-Katalog (`https://www.playsuisse.ch/de/show`).
 - README: ADB-Anleitung zeigt auch die Pfade, die manche Apps verlangen.

@@ -46,7 +46,8 @@ cd /homebridge && npm install --save https://github.com/Protodjango/homebridge-q
 ## App-Katalog
 
 Die Quickline-Box startet Apps **nur über einen Deep Link**. Play-Store-Links (`market://…`) lehnt sie ab.
-Darum bringt das Plugin einen Katalog mit erprobten Links mit. In den Einstellungen hakst du an, was du installiert hast:
+Darum bringt das Plugin einen Katalog mit erprobten Links mit. In den Einstellungen hakst du an, was du installiert hast,
+oder wählst **„Alle getesteten Apps“** (in der `config.json`: `"apps": ["all"]`):
 
 | App | Link | Status |
 |---|---|---|

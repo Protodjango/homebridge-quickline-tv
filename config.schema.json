@@ -62,7 +62,7 @@
             },
             "apps": {
               "title": "Apps",
-              "description": "Wähle die Apps, die in Apple Home als Eingang erscheinen sollen. „Quickline“ ist immer dabei. Apps mit (ungetestet) sind auf der Quickline-Box noch nicht bestätigt.",
+              "description": "Wähle die Apps, die in Apple Home als Eingang erscheinen sollen. „Quickline“ ist immer dabei. „Alle getesteten Apps“ nimmt jede bestätigte App aus der Liste auf. Apps mit (ungetestet) sind auf der Quickline-Box noch nicht bestätigt und können zusätzlich angehakt werden.",
               "type": "array",
               "uniqueItems": true,
               "default": [
@@ -72,6 +72,12 @@
               "items": {
                 "type": "string",
                 "oneOf": [
+                  {
+                    "title": "Alle getesteten Apps",
+                    "enum": [
+                      "all"
+                    ]
+                  },
                   {
                     "title": "Netflix",
                     "enum": [

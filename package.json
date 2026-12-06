@@ -1,7 +1,7 @@
 {
   "name": "homebridge-quickline-tv",
   "displayName": "Quickline TV",
-  "version": "1.3.2",
+  "version": "1.3.3",
   "description": "Homebridge-Plugin für die Quickline TV-Box (Android TV): Ein/Aus, Sender, Apps, Lautstärke und Fernbedienung in Apple Home.",
   "main": "index.js",
   "bin": {
