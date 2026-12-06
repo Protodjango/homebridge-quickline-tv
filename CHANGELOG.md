@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2.1
+- Test-Werkzeug: `wait <Sekunden>` für langsam startende Apps.
+
 ## 1.2.0
 - Eingang „Quickline“ öffnet die Quickline-App direkt über `content://ch.quickline.tv.uhd` (per ADB aus der App ausgelesen).
 - Senderwahl öffnet zuerst Quickline und tippt dann die Sendernummer.

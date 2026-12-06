@@ -6,7 +6,7 @@
  *
  *   node bin/send.js <IP> <Speicherordner> HOME
  *   node bin/send.js <IP> <Speicherordner> 111 BACK
- *   node bin/send.js <IP> <Speicherordner> link https://www.youtube.com
+ *   node bin/send.js <IP> <Speicherordner> link https://www.youtube.com wait 6
  *   node bin/send.js <IP> <Speicherordner> scan [von] [bis]   – sucht die Taste, die Quickline öffnet
  */
 
@@ -87,6 +87,12 @@ client.on('ready', async () => {
     return;
   }
   for (let i = 0; i < args.length; i += 1) {
+    if (args[i] === 'wait') {
+      const sec = Number(args[i + 1]) || 5;
+      i += 1;
+      await wait(sec * 1000);
+      continue;
+    }
     if (args[i] === 'link') {
       const url = args[i + 1];
       i += 1;
