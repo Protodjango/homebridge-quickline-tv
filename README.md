@@ -1,5 +1,8 @@
 # homebridge-quickline-tv
 
+> Inoffizielles Community-Projekt. Nicht verbunden mit, unterstützt oder geprüft von der Quickline AG.
+> „Quickline“ ist eine Marke der jeweiligen Inhaberin.
+
 Bringt die **Quickline TV-Box** (Android TV, Sagemcom M387_QL) als TV-Gerät in Apple Home:
 
 - Ein/Aus, auch in Szenen und Automationen
