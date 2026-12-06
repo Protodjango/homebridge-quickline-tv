@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.3
+- Unvollständige Eingänge aus der Konfiguration werden ignoriert; bleibt keiner übrig, gelten die Standard-Eingänge.
+- Eingänge werden beim Start im Log aufgelistet.
+
 ## 1.0.2
 - „TV-Einstellungen anzeigen“ öffnet die Einstellungen der Box.
 - Eingänge lassen sich in der Home-App ein- und ausblenden.
