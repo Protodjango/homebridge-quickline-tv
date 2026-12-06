@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.2
+- Eingang „Live TV“ heisst jetzt „Quickline“.
+- Neues Test-Werkzeug `bin/send.js`, um Tasten und App-Links direkt an die Box zu schicken.
+- Weitere Tastennamen: ESCAPE, LAST_CHANNEL, TV_INPUT, DVR, LIVE_TV.
+
 ## 1.1.1
 - Apps starten über Deep Links (`https://www.youtube.com`, `https://www.netflix.com/title`) statt über Play-Store-Links; die Quickline-Box trennt bei `market://`-Links die Verbindung.
 - Live TV nutzt standardmässig die TV-Taste und wird an der Quickline-App erkannt.
