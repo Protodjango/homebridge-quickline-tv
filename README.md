@@ -3,7 +3,7 @@
 Bringt die **Quickline TV-Box** (Android-TV-Generation) als TV-Accessory in Apple Home:
 
 - Ein/Aus (auch in Szenen und Automationen)
-- Eingänge: Live TV, Apps (Netflix, YouTube, …) und **Lieblingssender** per Sendernummer
+- Eingänge: Quickline (Live TV), Apps (Netflix, YouTube, …) und **Lieblingssender** per Sendernummer
 - Fernbedienung im iPhone-Kontrollzentrum (Pfeile, OK, Zurück, Play/Pause, Info)
 - Lautstärke & Stummschalten über die Lautstärketasten des iPhones
 - Sender hoch/runter über die Vor-/Zurück-Tasten
@@ -61,7 +61,7 @@ Weitere Apps als Eingänge. Wichtig: Die Quickline-Box startet Apps nur über ei
 
 ```json
 "inputs": [
-  { "name": "Live TV", "type": "key", "key": "TV", "livePackage": "ch.quickline.tv.uhd" },
+  { "name": "Quickline", "type": "app", "appLink": "content://ch.quickline.tv.uhd", "package": "ch.quickline.tv.uhd" },
   { "name": "Netflix", "type": "app", "appLink": "https://www.netflix.com/title", "package": "com.netflix.ninja" },
   { "name": "Disney+", "type": "app", "appLink": "https://www.disneyplus.com", "package": "com.disney.disneyplus" },
   { "name": "Spotify", "type": "app", "appLink": "spotify://", "package": "com.spotify.tv.android" }

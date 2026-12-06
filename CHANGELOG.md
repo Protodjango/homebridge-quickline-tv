@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0
+- Eingang „Quickline“ öffnet die Quickline-App direkt über `content://ch.quickline.tv.uhd` (per ADB aus der App ausgelesen).
+- Senderwahl öffnet zuerst Quickline und tippt dann die Sendernummer.
+
 ## 1.1.4
 - Tasten mit Codes ausserhalb der offiziellen Android-Liste können gesendet werden (Betreiber-Tasten).
 
