@@ -22,15 +22,15 @@
     "androidtv-remote": "^1.0.7"
   },
   "license": "MIT",
-  "author": "DEIN-GITHUB-NAME",
+  "author": "Protodjango",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/DEIN-GITHUB-NAME/homebridge-quickline-tv.git"
+    "url": "git+https://github.com/Protodjango/homebridge-quickline-tv.git"
   },
   "bugs": {
-    "url": "https://github.com/DEIN-GITHUB-NAME/homebridge-quickline-tv/issues"
+    "url": "https://github.com/Protodjango/homebridge-quickline-tv/issues"
   },
-  "homepage": "https://github.com/DEIN-GITHUB-NAME/homebridge-quickline-tv#readme",
+  "homepage": "https://github.com/Protodjango/homebridge-quickline-tv#readme",
   "files": [
     "index.js",
     "lib/",
