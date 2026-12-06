@@ -115,6 +115,12 @@
                     ]
                   },
                   {
+                    "title": "KiKA",
+                    "enum": [
+                      "kika"
+                    ]
+                  },
+                  {
                     "title": "Disney+ (ungetestet)",
                     "enum": [
                       "disneyplus"

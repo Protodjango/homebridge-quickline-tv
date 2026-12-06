@@ -34,6 +34,7 @@ const candidates = [...new Set([
   ...extra,
   `${w}://`, `${w}://home`, `${w}://start`, `${w}://main`, `${w}://open`,
   `${w}tv://`, `${w}-tv://`, `${w}tv://home`,
+  `${w}://${w}.ch/`, `${w}://${w}.de/`, `${w}://${w}.com/`, `${w}://home/`,
   `https://www.${w}.com`, `https://app.${w}.com`, `https://${w}.com`, `https://tv.${w}.com`,
   `https://www.${w}.tv`, `https://app.${w}.tv`, `https://${w}.tv`,
   `https://www.${w}.ch`, `https://app.${w}.ch`, `https://www.${w}.de`,

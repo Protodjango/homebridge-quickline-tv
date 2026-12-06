@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.1
+- KiKA im App-Katalog (`ardkika://kika.de/`, mit dem Link-Finder gefunden).
+- Link-Finder probiert zusätzlich Links mit Adresse und Schrägstrich (z.B. `name://name.ch/`).
+
 ## 1.3.0
 - App-Katalog: Apps in den Einstellungen anhaken statt Links abtippen (Netflix, YouTube, Prime Video, Play SRF, Sky, ZDFtivi, Toggo; ungetestet: Disney+, Spotify, Plex).
 - Eingang „Quickline“ ist immer dabei.

@@ -58,11 +58,12 @@ Darum bringt das Plugin einen Katalog mit erprobten Links mit. In den Einstellun
 | Sky | `sky-ch-tv://entry-point` | ✅ getestet |
 | ZDFtivi | `zdftivi://` | ✅ getestet |
 | Toggo | `toggo://` | ✅ getestet |
+| KiKA | `ardkika://kika.de/` | ✅ getestet |
 | Disney+ | `https://www.disneyplus.com` | ❔ ungetestet |
 | Spotify | `spotify://` | ❔ ungetestet |
 | Plex | `plex://` | ❔ ungetestet |
 
-Bisher **ohne funktionierenden Link**: blue TV, Play Suisse, KiKA, YouTube Music. Hinweise sind willkommen.
+Bisher **ohne funktionierenden Link**: blue TV, Play Suisse, YouTube Music. Hinweise sind willkommen.
 
 ## Neue App hinzufügen
 
@@ -77,7 +78,8 @@ So findest du den Link:
    node /homebridge/node_modules/homebridge-quickline-tv/bin/find-link.js <IP-der-Box> /var/lib/homebridge/quickline-tv com.plexapp.android plex
    ```
    Das Werkzeug probiert typische Links durch (`plex://`, `plex://home`, `https://app.plex.tv`, …) und meldet den,
-   mit dem die App startet. Eigene Vermutungen kannst du am Ende anhängen.
+   mit dem die App startet. Eigene Vermutungen kannst du am Ende anhängen. Tipp: Manche Apps brauchen eine
+   Adresse samt Schrägstrich hinter dem `://`, KiKA zum Beispiel `ardkika://kika.de/`.
 3. **Per ADB auslesen** (für Fortgeschrittene): Auf der Box unter Geräteeinstellungen → Info 7× auf „Build“ klicken,
    in den Entwickleroptionen USB-Debugging einschalten, dann am PC:
    ```bash
