@@ -29,6 +29,9 @@ cd /homebridge && npm install --save https://github.com/Protodjango/homebridge-q
 
 ## Einrichten
 
+In den Befehlen unten steht `<IP-der-Box>` für die IP-Adresse deiner Quickline-Box, zum Beispiel `192.168.1.100`.
+Ersetze den Platzhalter samt spitzen Klammern durch deine Adresse.
+
 1. **Plugin konfigurieren:** In den Plugin-Einstellungen eine Box hinzufügen, Name und IP-Adresse eintragen,
    Apps anhaken und auf Wunsch Lieblingssender eintragen. Speichern und Homebridge neu starten.
 2. **Koppeln (einmalig):** Fernseher und Box einschalten. Im Homebridge-Log steht ein Befehl wie
