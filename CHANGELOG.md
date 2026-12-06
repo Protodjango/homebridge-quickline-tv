@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2
+- „TV-Einstellungen anzeigen“ öffnet die Einstellungen der Box.
+- Eingänge lassen sich in der Home-App ein- und ausblenden.
+- Ein/Aus-Zustand der Box wird im Log angezeigt.
+
 ## 1.0.1
 - Live TV startet direkt die Quickline-App (`ch.quickline.tv.uhd`) und wird in Apple Home als aktiver Eingang erkannt.
 - Senderwahl öffnet Live TV nur, wenn es nicht schon läuft.
