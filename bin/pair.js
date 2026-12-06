@@ -24,7 +24,7 @@ async function main() {
   const remote = new AndroidRemote(host, {
     pairing_port: 6467,
     remote_port: 6466,
-    name: 'Homebridge Quickline',
+    service_name: 'Homebridge Quickline',
     cert: {},
   });
 

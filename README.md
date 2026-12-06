@@ -95,3 +95,8 @@ TV-Accessories werden separat hinzugefügt: Home-App → **+** → *Gerät hinzu
 
 Unterstützte Tastennamen: `HOME, BACK, MENU, INFO, GUIDE, TV, CHANNEL_UP, CHANNEL_DOWN, DPAD_CENTER, MEDIA_PLAY_PAUSE`
 oder jede Android-Keycode-Nummer.
+
+## Danksagung
+
+Die Protokolldefinition (`lib/proto/remotemessage.proto`) und die Kopplung stammen aus
+[androidtv-remote](https://github.com/louis49/androidtv-remote) von louis49 (MIT-Lizenz).

@@ -1,7 +1,7 @@
 {
   "name": "homebridge-quickline-tv",
   "displayName": "Quickline TV",
-  "version": "1.0.3",
+  "version": "1.1.0",
   "description": "Homebridge-Plugin für die Quickline TV-Box (Android TV): Ein/Aus, Sender, Apps, Lautstärke und Fernbedienung in Apple Home.",
   "main": "index.js",
   "bin": {
@@ -19,7 +19,8 @@
     "homebridge": ">=1.6.0 || ^2.0.0-beta.0"
   },
   "dependencies": {
-    "androidtv-remote": "^1.0.7"
+    "androidtv-remote": "^1.0.7",
+    "protobufjs": "^7.2.0"
   },
   "license": "MIT",
   "author": "Protodjango",

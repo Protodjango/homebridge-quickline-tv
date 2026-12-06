@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0
+- Eigene, robuste Verbindung zur Box statt der Verbindung aus `androidtv-remote`:
+  - mehrere oder lange Nachrichten pro Datenpaket werden korrekt verarbeitet (vorher blieb die Verbindung hängen)
+  - Fehlermeldungen der Box oder unlesbare Pakete bringen die Child Bridge nicht mehr zum Absturz
+  - genau eine Verbindung mit automatischem Wiederverbinden
+- `androidtv-remote` wird nur noch für die Kopplung verwendet.
+
 ## 1.0.3
 - Unvollständige Eingänge aus der Konfiguration werden ignoriert; bleibt keiner übrig, gelten die Standard-Eingänge.
 - Eingänge werden beim Start im Log aufgelistet.
