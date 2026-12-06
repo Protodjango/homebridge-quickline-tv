@@ -6,47 +6,178 @@
   "schema": {
     "type": "object",
     "properties": {
-      "name": { "title": "Plattform-Name", "type": "string", "default": "Quickline TV" },
+      "name": {
+        "title": "Plattform-Name",
+        "type": "string",
+        "default": "Quickline TV"
+      },
       "devices": {
         "title": "TV-Boxen",
         "type": "array",
         "items": {
           "type": "object",
           "properties": {
-            "name": { "title": "Name in Apple Home", "type": "string", "default": "Quickline TV", "required": true },
-            "host": { "title": "IP-Adresse der Box", "type": "string", "format": "ipv4", "required": true, "description": "Am besten im Router eine feste IP vergeben." },
+            "name": {
+              "title": "Name in Apple Home",
+              "type": "string",
+              "default": "Quickline TV",
+              "required": true
+            },
+            "host": {
+              "title": "IP-Adresse der Box",
+              "type": "string",
+              "format": "ipv4",
+              "required": true,
+              "description": "Am besten im Router eine feste IP vergeben."
+            },
             "infoButton": {
               "title": "Taste für den Info-Knopf (i) der iPhone-Fernbedienung",
               "type": "string",
               "default": "INFO",
               "oneOf": [
-                { "title": "Info", "enum": ["INFO"] },
-                { "title": "TV-Guide", "enum": ["GUIDE"] },
-                { "title": "Menü", "enum": ["MENU"] }
+                {
+                  "title": "Info",
+                  "enum": [
+                    "INFO"
+                  ]
+                },
+                {
+                  "title": "TV-Guide",
+                  "enum": [
+                    "GUIDE"
+                  ]
+                },
+                {
+                  "title": "Menü",
+                  "enum": [
+                    "MENU"
+                  ]
+                }
               ]
             },
-            "confirmChannelWithOk": { "title": "Nach Sendernummer OK drücken", "type": "boolean", "default": false },
+            "confirmChannelWithOk": {
+              "title": "Nach Sendernummer OK drücken",
+              "type": "boolean",
+              "default": false
+            },
+            "apps": {
+              "title": "Apps",
+              "description": "Wähle die Apps, die in Apple Home als Eingang erscheinen sollen. „Quickline“ ist immer dabei. Apps mit (ungetestet) sind auf der Quickline-Box noch nicht bestätigt.",
+              "type": "array",
+              "uniqueItems": true,
+              "default": [
+                "netflix",
+                "youtube"
+              ],
+              "items": {
+                "type": "string",
+                "oneOf": [
+                  {
+                    "title": "Netflix",
+                    "enum": [
+                      "netflix"
+                    ]
+                  },
+                  {
+                    "title": "YouTube",
+                    "enum": [
+                      "youtube"
+                    ]
+                  },
+                  {
+                    "title": "Prime Video",
+                    "enum": [
+                      "primevideo"
+                    ]
+                  },
+                  {
+                    "title": "Play SRF",
+                    "enum": [
+                      "playsrf"
+                    ]
+                  },
+                  {
+                    "title": "Sky",
+                    "enum": [
+                      "sky"
+                    ]
+                  },
+                  {
+                    "title": "ZDFtivi",
+                    "enum": [
+                      "zdftivi"
+                    ]
+                  },
+                  {
+                    "title": "Toggo",
+                    "enum": [
+                      "toggo"
+                    ]
+                  },
+                  {
+                    "title": "Disney+ (ungetestet)",
+                    "enum": [
+                      "disneyplus"
+                    ]
+                  },
+                  {
+                    "title": "Spotify (ungetestet)",
+                    "enum": [
+                      "spotify"
+                    ]
+                  },
+                  {
+                    "title": "Plex (ungetestet)",
+                    "enum": [
+                      "plex"
+                    ]
+                  }
+                ]
+              }
+            },
             "inputs": {
-              "title": "Eingänge / Apps",
-              "description": "Leer lassen für Standard (Live TV, Netflix, YouTube).",
+              "title": "Eigene Eingänge",
+              "description": "Für Apps, die nicht in der Liste stehen. Die Quickline-Box startet Apps nur über einen Deep Link (siehe README).",
               "type": "array",
               "items": {
                 "type": "object",
                 "properties": {
-                  "name": { "title": "Name", "type": "string", "required": true },
+                  "name": {
+                    "title": "Name",
+                    "type": "string",
+                    "required": true
+                  },
                   "type": {
                     "title": "Art",
                     "type": "string",
                     "default": "app",
                     "oneOf": [
-                      { "title": "App starten", "enum": ["app"] },
-                      { "title": "Taste drücken", "enum": ["key"] }
+                      {
+                        "title": "App starten",
+                        "enum": [
+                          "app"
+                        ]
+                      },
+                      {
+                        "title": "Taste drücken",
+                        "enum": [
+                          "key"
+                        ]
+                      }
                     ]
                   },
-                  "package": { "title": "App-Paketname (z.B. com.netflix.ninja)", "type": "string" },
-                  "appLink": { "title": "Eigener App-Link (optional, ersetzt den Paketnamen)", "type": "string" },
-                  "key": { "title": "Taste (z.B. TV, HOME, GUIDE oder Keycode-Nummer)", "type": "string" },
-                  "livePackage": { "title": "Paketname, an dem dieser Eingang erkannt wird (optional)", "type": "string" }
+                  "package": {
+                    "title": "App-Paketname (optional, für die Erkennung der laufenden App)",
+                    "type": "string"
+                  },
+                  "appLink": {
+                    "title": "App-Link (z.B. playsrf://home)",
+                    "type": "string"
+                  },
+                  "key": {
+                    "title": "Taste (z.B. TV, HOME, GUIDE oder Keycode-Nummer)",
+                    "type": "string"
+                  }
                 }
               }
             },
@@ -57,8 +188,16 @@
               "items": {
                 "type": "object",
                 "properties": {
-                  "name": { "title": "Sender", "type": "string", "required": true },
-                  "number": { "title": "Sendernummer", "type": "integer", "required": true }
+                  "name": {
+                    "title": "Sender",
+                    "type": "string",
+                    "required": true
+                  },
+                  "number": {
+                    "title": "Sendernummer",
+                    "type": "integer",
+                    "required": true
+                  }
                 }
               }
             }

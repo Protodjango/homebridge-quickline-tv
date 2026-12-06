@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0
+- App-Katalog: Apps in den Einstellungen anhaken statt Links abtippen (Netflix, YouTube, Prime Video, Play SRF, Sky, ZDFtivi, Toggo; ungetestet: Disney+, Spotify, Plex).
+- Eingang „Quickline“ ist immer dabei.
+- Neues Werkzeug `bin/find-link.js`: findet den Deep Link einer App automatisch.
+- README mit Anleitung „Neue App hinzufügen“ und GitHub-Vorlagen für App-Meldungen und Fehler.
+
 ## 1.2.1
 - Test-Werkzeug: `wait <Sekunden>` für langsam startende Apps.
 

@@ -1,54 +1,116 @@
 # homebridge-quickline-tv
 
-Bringt die **Quickline TV-Box** (Android-TV-Generation) als TV-Accessory in Apple Home:
+Bringt die **Quickline TV-Box** (Android TV, Sagemcom M387_QL) als TV-Gerät in Apple Home:
 
-- Ein/Aus (auch in Szenen und Automationen)
-- Eingänge: Quickline (Live TV), Apps (Netflix, YouTube, …) und **Lieblingssender** per Sendernummer
+- Ein/Aus, auch in Szenen und Automationen
+- Eingänge: **Quickline** (Live TV), **Apps** aus einem Katalog zum Anhaken und **Lieblingssender** per Sendernummer
 - Fernbedienung im iPhone-Kontrollzentrum (Pfeile, OK, Zurück, Play/Pause, Info)
-- Lautstärke & Stummschalten über die Lautstärketasten des iPhones
-- Sender hoch/runter über die Vor-/Zurück-Tasten
+- Lautstärke und Stummschalten über die Lautstärketasten des iPhones
+- Sender hoch/runter über die Vor-/Zurück-Tasten der Fernbedienung im Kontrollzentrum
 
-Das Plugin nutzt das **Android-TV-Remote-Protokoll** (wie die Google-TV-App auf dem Handy).
-Auf der Box muss dafür **nichts** freigeschaltet werden, kein Entwicklermodus.
+Das Plugin spricht das **Android-TV-Remote-Protokoll**, wie die Google-TV-App auf dem Handy.
+Auf der Box muss dafür nichts freigeschaltet werden.
 
 ## Voraussetzungen
 
-- Quickline TV-Box mit Android TV (gekoppelt und getestet mit der Sagemcom M387_QL)
-- Homebridge ≥ 1.6, Node.js ≥ 18.15
-- Box und Homebridge im selben Netzwerk, Ports 6466/6467 erreichbar
-- Feste IP-Adresse für die Box (im Router reservieren)
+- Quickline TV-Box mit Android TV (getestet mit der Sagemcom M387_QL)
+- Homebridge 1.6 oder neuer (auch 2.x), Node.js 18.15 oder neuer
+- Box und Homebridge im selben Netzwerk
+- Eine feste IP-Adresse für die Box (im Router reservieren)
 
 ## Installation
 
+In der Homebridge-Oberfläche unter **Plugins** nach „Quickline“ suchen und installieren.
+
+Vorabversion direkt von GitHub (im Homebridge-Terminal):
+
 ```bash
-# im Ordner dieses Plugins
-npm install
-sudo npm install -g .
+cd /homebridge && npm install --save https://github.com/Protodjango/homebridge-quickline-tv/archive/refs/heads/main.tar.gz
 ```
 
-Oder den Ordner als `.tgz` packen (`npm pack`) und in der Homebridge-Oberfläche installieren:
-`sudo npm install -g ./homebridge-quickline-tv-1.0.0.tgz`
+## Einrichten
 
-## Konfiguration
+1. **Plugin konfigurieren:** In den Plugin-Einstellungen eine Box hinzufügen, Name und IP-Adresse eintragen,
+   Apps anhaken und auf Wunsch Lieblingssender eintragen. Speichern und Homebridge neu starten.
+2. **Koppeln (einmalig):** Fernseher und Box einschalten. Im Homebridge-Log steht ein Befehl wie
+   ```bash
+   node "/homebridge/node_modules/homebridge-quickline-tv/bin/pair.js" <IP-der-Box> "/var/lib/homebridge/quickline-tv"
+   ```
+   Diesen im Homebridge-Terminal ausführen und den Code eingeben, der auf dem Fernseher erscheint.
+   Homebridge verbindet sich danach innert ca. 10 Sekunden von selbst.
+3. **In Apple Home hinzufügen:** Home-App → **+** → *Gerät hinzufügen* → *Weitere Optionen…* →
+   das Gerät mit dem **Fernseher-Symbol** wählen. Der Code dafür steht im Log in der Zeile
+   `Please add [… ] manually in Home app. Setup Code: …`.
+   Läuft das Plugin als Child Bridge, erscheint ein zweiter Eintrag mit Punkte-Symbol. Den braucht es nicht.
 
-Minimal in `config.json`:
+## App-Katalog
+
+Die Quickline-Box startet Apps **nur über einen Deep Link**. Play-Store-Links (`market://…`) lehnt sie ab.
+Darum bringt das Plugin einen Katalog mit erprobten Links mit. In den Einstellungen hakst du an, was du installiert hast:
+
+| App | Link | Status |
+|---|---|---|
+| Quickline | `content://ch.quickline.tv.uhd` | ✅ immer dabei |
+| Netflix | `https://www.netflix.com/title` | ✅ getestet |
+| YouTube | `https://www.youtube.com` | ✅ getestet |
+| Prime Video | `https://app.primevideo.com` | ✅ getestet |
+| Play SRF | `playsrf://home` | ✅ getestet |
+| Sky | `sky-ch-tv://entry-point` | ✅ getestet |
+| ZDFtivi | `zdftivi://` | ✅ getestet |
+| Toggo | `toggo://` | ✅ getestet |
+| Disney+ | `https://www.disneyplus.com` | ❔ ungetestet |
+| Spotify | `spotify://` | ❔ ungetestet |
+| Plex | `plex://` | ❔ ungetestet |
+
+Bisher **ohne funktionierenden Link**: blue TV, Play Suisse, KiKA, YouTube Music. Hinweise sind willkommen.
+
+## Neue App hinzufügen
+
+Steht eine App nicht im Katalog, trägst du sie unter **Eigene Eingänge** mit Name und App-Link ein.
+So findest du den Link:
+
+1. **Bekannte Links nachschlagen:** Viele Links sind im
+   [Home-Assistant-Leitfaden zu App-Links](https://community.home-assistant.io/t/android-tv-remote-app-links-deep-linking-guide/567921) gesammelt.
+2. **Link-Finder:** Öffne die App einmal von Hand auf der Box. Im Homebridge-Log steht dann `Aktuelle App: <Paketname>`.
+   Danach im Homebridge-Terminal, mit dem Paketnamen und einem Stichwort (meist der App-Name):
+   ```bash
+   node /homebridge/node_modules/homebridge-quickline-tv/bin/find-link.js <IP-der-Box> /var/lib/homebridge/quickline-tv com.plexapp.android plex
+   ```
+   Das Werkzeug probiert typische Links durch (`plex://`, `plex://home`, `https://app.plex.tv`, …) und meldet den,
+   mit dem die App startet. Eigene Vermutungen kannst du am Ende anhängen.
+3. **Per ADB auslesen** (für Fortgeschrittene): Auf der Box unter Geräteeinstellungen → Info 7× auf „Build“ klicken,
+   in den Entwickleroptionen USB-Debugging einschalten, dann am PC:
+   ```bash
+   adb connect <IP-der-Box>:5555
+   adb shell dumpsys package <Paketname> | grep -E "Scheme:|Authority:"
+   ```
+   Die Ausgabe zeigt die Link-Bestandteile, auf die die App reagiert. Zum Testen:
+   ```bash
+   node /homebridge/node_modules/homebridge-quickline-tv/bin/send.js <IP-der-Box> /var/lib/homebridge/quickline-tv link "plex://" wait 8
+   ```
+   USB-Debugging danach wieder ausschalten.
+
+**Funktionierenden Link gefunden?** Melde ihn bitte als
+[Issue auf GitHub](https://github.com/Protodjango/homebridge-quickline-tv/issues), mit App-Name, Paketname und Link.
+Dann kommt er in den Katalog der nächsten Version.
+
+## Beispiel `config.json`
 
 ```json
 {
-  "platforms": [
+  "platform": "QuicklineTV",
+  "name": "Quickline TV",
+  "devices": [
     {
-      "platform": "QuicklineTV",
       "name": "Quickline TV",
-      "devices": [
-        {
-          "name": "Quickline TV",
-          "host": "192.168.1.100",
-          "channels": [
-            { "name": "SRF 1", "number": 1 },
-            { "name": "SRF zwei", "number": 2 },
-            { "name": "3+", "number": 10 }
-          ]
-        }
+      "host": "192.168.1.100",
+      "apps": ["netflix", "youtube", "playsrf", "sky"],
+      "inputs": [
+        { "name": "Plex", "type": "app", "appLink": "plex://", "package": "com.plexapp.android" }
+      ],
+      "channels": [
+        { "name": "SRF 1", "number": 1 },
+        { "name": "SRF zwei", "number": 2 }
       ]
     }
   ]
@@ -57,44 +119,14 @@ Minimal in `config.json`:
 
 Die Sendernummern sind die aus deiner Quickline-Senderliste.
 
-Weitere Apps als Eingänge. Wichtig: Die Quickline-Box startet Apps nur über einen **Deep Link** (`appLink`), nicht über Play-Store-Links. Der Paketname (`package`) dient nur dazu, die laufende App zu erkennen:
-
-```json
-"inputs": [
-  { "name": "Quickline", "type": "app", "appLink": "content://ch.quickline.tv.uhd", "package": "ch.quickline.tv.uhd" },
-  { "name": "Netflix", "type": "app", "appLink": "https://www.netflix.com/title", "package": "com.netflix.ninja" },
-  { "name": "Disney+", "type": "app", "appLink": "https://www.disneyplus.com", "package": "com.disney.disneyplus" },
-  { "name": "Spotify", "type": "app", "appLink": "spotify://", "package": "com.spotify.tv.android" }
-]
-```
-
-Den Paketnamen einer App findest du so: App auf der Box öffnen, dann im Homebridge-Log nach
-`Aktuelle App: …` schauen. Die Quickline-TV-App selbst heisst `ch.quickline.tv.uhd`.
-
-## Koppeln (einmalig)
-
-1. Homebridge mit dem Plugin neu starten. Im Log erscheint ein Befehl wie
-   `node ".../bin/pair.js" <IP-der-Box> "/var/lib/homebridge/quickline-tv"`.
-2. Fernseher und Box einschalten.
-3. In der Homebridge-Oberfläche das **Terminal** öffnen und den Befehl aus dem Log ausführen.
-4. Den 6-stelligen Code eingeben, der auf dem Fernseher erscheint.
-5. Fertig. Homebridge verbindet sich innert ca. 10 Sekunden von selbst.
-
-## In Apple Home hinzufügen
-
-TV-Accessories werden separat hinzugefügt: Home-App → **+** → *Gerät hinzufügen* →
-*Weitere Optionen…* → „Quickline TV“ wählen → Homebridge-PIN eingeben (steht im Log bzw. in der Oberfläche).
-
 ## Tipps & Grenzen
 
-- **Ein/Aus** ist eine Umschalttaste. Weicht der Zustand einmal ab, schaltet sich Apple Home nach dem nächsten
-  Statusupdate der Box wieder richtig.
-- **Lautstärke** steuert, was die Box steuert: Ist die Quickline-Fernbedienung auf deinen Fernseher eingerichtet
-  (HDMI-CEC), regelt sie dessen Lautstärke.
-- Funktioniert nur mit Boxen, auf denen Android TV läuft.
-
-Unterstützte Tastennamen: `HOME, BACK, MENU, INFO, GUIDE, TV, CHANNEL_UP, CHANNEL_DOWN, DPAD_CENTER, MEDIA_PLAY_PAUSE`
-oder jede Android-Keycode-Nummer.
+- **Ein/Aus** ist eine Umschalttaste. Weicht der Zustand einmal ab, korrigiert er sich beim nächsten Statusupdate der Box.
+- **Lautstärke** regelt, was die Box regelt. Ist die Quickline-Fernbedienung auf deinen Fernseher eingerichtet
+  (HDMI-CEC), ist es dessen Lautstärke.
+- **Neue oder umbenannte Eingänge** übernimmt die Home-App manchmal erst, wenn man das Gerät entfernt und neu hinzufügt.
+- Tasten für eigene Eingänge: `HOME, BACK, MENU, INFO, GUIDE, SETTINGS, CHANNEL_UP, CHANNEL_DOWN, DPAD_CENTER, MEDIA_PLAY_PAUSE`
+  oder eine Android-Keycode-Nummer.
 
 ## Danksagung
 
