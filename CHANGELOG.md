@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+- Apps starten über Deep Links (`https://www.youtube.com`, `https://www.netflix.com/title`) statt über Play-Store-Links; die Quickline-Box trennt bei `market://`-Links die Verbindung.
+- Live TV nutzt standardmässig die TV-Taste und wird an der Quickline-App erkannt.
+
 ## 1.1.0
 - Eigene, robuste Verbindung zur Box statt der Verbindung aus `androidtv-remote`:
   - mehrere oder lange Nachrichten pro Datenpaket werden korrekt verarbeitet (vorher blieb die Verbindung hängen)

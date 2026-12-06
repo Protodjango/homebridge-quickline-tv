@@ -57,14 +57,14 @@ Minimal in `config.json`:
 
 Die Sendernummern sind die aus deiner Quickline-Senderliste.
 
-Weitere Apps als Eingänge:
+Weitere Apps als Eingänge. Wichtig: Die Quickline-Box startet Apps nur über einen **Deep Link** (`appLink`), nicht über Play-Store-Links. Der Paketname (`package`) dient nur dazu, die laufende App zu erkennen:
 
 ```json
 "inputs": [
-  { "name": "Live TV", "type": "app", "package": "ch.quickline.tv.uhd" },
-  { "name": "Netflix", "type": "app", "package": "com.netflix.ninja" },
-  { "name": "Disney+", "type": "app", "package": "com.disney.disneyplus" },
-  { "name": "Spotify", "type": "app", "package": "com.spotify.tv.android" }
+  { "name": "Live TV", "type": "key", "key": "TV", "livePackage": "ch.quickline.tv.uhd" },
+  { "name": "Netflix", "type": "app", "appLink": "https://www.netflix.com/title", "package": "com.netflix.ninja" },
+  { "name": "Disney+", "type": "app", "appLink": "https://www.disneyplus.com", "package": "com.disney.disneyplus" },
+  { "name": "Spotify", "type": "app", "appLink": "spotify://", "package": "com.spotify.tv.android" }
 ]
 ```
 
