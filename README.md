@@ -55,7 +55,7 @@ oder wählst **„Alle getesteten Apps“** (in der `config.json`: `"apps": ["al
 | Netflix | `https://www.netflix.com/title` | ✅ getestet |
 | YouTube | `https://www.youtube.com` | ✅ getestet |
 | Prime Video | `https://app.primevideo.com` | ✅ getestet |
-| Play Suisse | `https://www.playsuisse.ch/de/show` | ✅ getestet |
+| Play Suisse | `https://www.playsuisse.ch/de/show` | ✅ getestet (öffnet ggf. die Anmeldeseite) |
 | Play SRF | `playsrf://home` | ✅ getestet |
 | Sky | `sky-ch-tv://entry-point` | ✅ getestet |
 | ZDFtivi | `zdftivi://` | ✅ getestet |
