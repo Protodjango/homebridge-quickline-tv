@@ -27,4 +27,11 @@ jobs:
           TAG="${GITHUB_REF_NAME#v}"
           PKG="$(node -p "require('./package.json').version")"
           if [ "$TAG" != "$PKG" ]; then echo "Release-Tag v$TAG passt nicht zur Version $PKG in package.json"; exit 1; fi
-      - run: npm publish --access public
+      - name: Veröffentlichen (falls diese Version noch nicht auf npm liegt)
+        run: |
+          PKG="$(node -p "require('./package.json').name")@$(node -p "require('./package.json').version")"
+          if npm view "$PKG" version >/dev/null 2>&1; then
+            echo "$PKG ist schon auf npm – nichts zu tun."
+          else
+            npm publish --access public
+          fi

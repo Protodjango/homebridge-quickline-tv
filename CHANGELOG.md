@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.5
+- README: Hinweis, dass es ein inoffizielles Community-Projekt ist.
+- Automatische Veröffentlichung überspringt Versionen, die schon auf npm liegen.
+
 ## 1.3.4
 - Erste Version über die automatische Veröffentlichung (npm Trusted Publishing).
 - README: Installation über die Homebridge-Plugin-Suche.
