@@ -138,6 +138,7 @@ Die Sendernummern sind die aus deiner Quickline-Senderliste.
 - **Ein/Aus** ist eine Umschalttaste. Weicht der Zustand einmal ab, korrigiert er sich beim nächsten Statusupdate der Box.
 - **Lautstärke** regelt, was die Box regelt. Ist die Quickline-Fernbedienung auf deinen Fernseher eingerichtet
   (HDMI-CEC), ist es dessen Lautstärke.
+- **Reihenfolge der Eingänge:** Quickline zuerst, dann die Apps alphabetisch, dann die Lieblingssender in der Reihenfolge der Einstellungen.
 - **Neue oder umbenannte Eingänge** übernimmt die Home-App manchmal erst, wenn man das Gerät entfernt und neu hinzufügt.
 - Tasten für eigene Eingänge: `HOME, BACK, MENU, INFO, GUIDE, SETTINGS, CHANNEL_UP, CHANNEL_DOWN, DPAD_CENTER, MEDIA_PLAY_PAUSE`
   oder eine Android-Keycode-Nummer.

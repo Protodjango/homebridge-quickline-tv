@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.3.6
+- Feste Reihenfolge der Eingänge in der Home-App: Quickline zuerst, dann Apps alphabetisch, dann die Lieblingssender in der konfigurierten Reihenfolge.
+
 ## 1.3.5
 - README: Hinweis, dass es ein inoffizielles Community-Projekt ist.
 - Automatische Veröffentlichung überspringt Versionen, die schon auf npm liegen.
